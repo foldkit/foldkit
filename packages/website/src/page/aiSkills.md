@@ -48,7 +48,7 @@ Hosts that support implicit skill invocation can select it when the project or p
 
 ::Snippet{name="aiSkillsGenerateProgramInvocations" label="Generate-program skill invocations"}
 
-Builds an idiomatic Foldkit application from a natural-language description. The workflow clarifies domain behavior, studies matching examples, chooses the application structure and Foldkit UI components, verifies current APIs, writes tests, and runs the project's formatting, lint, typecheck, build, and browser checks.
+Generates programs for existing Foldkit 0.x applications or for projects that explicitly require Foldkit 0.x. The workflow clarifies domain behavior, studies matching examples, chooses the program structure and Foldkit UI components, verifies current APIs, writes tests, and runs the project's formatting, lint, typecheck, build, and browser checks.
 
 ### audit-program
 

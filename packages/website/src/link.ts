@@ -10,6 +10,7 @@ export const Link = {
   elm: 'https://elm-lang.org',
   elmArchitecture: 'https://guide.elm-lang.org/architecture/',
   effect: 'https://effect.website',
+  effectUi: 'https://ui.effect.website/',
   effectSchema: 'https://effect.website/docs/schema/introduction/',
   effectMatch: 'https://effect.website/docs/code-style/pattern-matching/',
   effectService:
@@ -33,8 +34,6 @@ export const Link = {
     'https://github.com/foldkit/foldkit/tree/main/packages/typing-game',
   typingTerminalRoomSource:
     'https://github.com/foldkit/foldkit/tree/main/packages/typing-game/client/src/page/room',
-  createFoldkitApp:
-    'https://github.com/foldkit/foldkit/tree/main/packages/create-foldkit-app',
   msw: 'https://mswjs.io',
   lustreBenchmark: 'https://github.com/lustre-labs/benchmark',
   foldkitLustreBenchmark:

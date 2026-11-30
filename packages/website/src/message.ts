@@ -38,6 +38,7 @@ export const Message = defineMessageUnion({
   CompletedInjectSpeedInsights: {},
   CompletedScrollToTop: {},
   CompletedScrollToAnchor: {},
+  CompletedSyncSiteHeaderHeight: {},
   CompletedApplyTheme: {},
   CompletedSaveThemePreference: {},
   CompletedSaveSidebarState: {},

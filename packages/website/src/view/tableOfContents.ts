@@ -48,7 +48,7 @@ export const view = (
   h.aside(
     [
       h.Class(
-        'docs-toc hidden xl:block fixed top-[var(--header-height)] bottom-0 z-30 w-64 overflow-y-auto bg-cream dark:bg-gray-900 border-l border-gray-200 dark:border-gray-800 px-4 pt-4 pb-4',
+        'docs-toc hidden xl:block fixed top-[var(--site-header-height)] bottom-0 z-30 w-64 overflow-y-auto bg-cream dark:bg-gray-900 border-l border-gray-200 dark:border-gray-800 px-4 pt-4 pb-4',
       ),
     ],
     [
@@ -113,7 +113,7 @@ export const mobileView = (
         Message.ToggledMobileTableOfContents({ isOpen: open }),
       ),
       h.Class(
-        'group xl:hidden fixed top-[var(--header-height)] left-0 right-0 md:left-64 z-40 bg-cream dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800',
+        'group xl:hidden fixed top-[var(--site-header-height)] left-0 right-0 md:left-64 z-40 bg-cream dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800',
       ),
     ],
     [
