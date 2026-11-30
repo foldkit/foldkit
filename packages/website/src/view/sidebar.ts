@@ -308,7 +308,7 @@ export const view = (model: Model, h: HtmlBuilder<Message>): Html => {
     [
       h.AriaLabel('Documentation sidebar'),
       h.Class(
-        'docs-sidebar hidden md:flex fixed top-[var(--header-height)] bottom-0 z-40 w-64 bg-cream dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 flex-col',
+        'docs-sidebar hidden md:flex fixed top-[var(--site-header-height)] bottom-0 z-40 w-64 bg-cream dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 flex-col',
       ),
     ],
     [
@@ -349,7 +349,7 @@ export const mobileView = (model: Model, h: HtmlBuilder<Message>): Html => {
         h.div(
           [
             h.Class(
-              'flex justify-between items-center h-[var(--header-height)] pt-[env(safe-area-inset-top,0px)] px-4 md:px-6 border-b border-gray-200 dark:border-gray-800 shrink-0',
+              'flex justify-between items-center h-[calc(var(--site-nav-height)+env(safe-area-inset-top,0px))] pt-[env(safe-area-inset-top,0px)] px-4 md:px-6 border-b border-gray-200 dark:border-gray-800 shrink-0',
             ),
           ],
           [

@@ -1,14 +1,14 @@
-# Get Started
+# Setup Reference
 
-Built on Effect. Architected like Elm. Written in TypeScript. Let’s get your first application running.
+This guide covers the Foldkit 0.x scaffolder, generated project structure, and compatible dependencies.
+
+We no longer recommend starting new projects with Foldkit 0.x. For new frontend work, explore [Effect UI](https://ui.effect.website/), now in public preview.
 
 ## Create a Project {#quick-start}
 
-Before you begin, install Node.js 22.22.2 or newer and make sure the package manager you want to use is available. The [create-foldkit-app](https://github.com/foldkit/foldkit/tree/main/packages/create-foldkit-app) scaffolder is the recommended way to start.
-
 ### Run the Scaffolder
 
-Run the scaffolder:
+To reproduce a Foldkit 0.x starter or run an example locally, install Node.js 22.22.2 or newer and the package manager you want to use. Then run [create-foldkit-app](https://github.com/foldkit/foldkit/tree/main/packages/create-foldkit-app):
 
 ::Snippet{name="getStartedCreateProject" label="Create a Foldkit project"}
 
@@ -31,7 +31,7 @@ The scaffolder creates the project and installs its dependencies. Move into the 
 - Yarn: `yarn dev`
 - Bun: `bun dev`
 
-Vite prints a local URL when the server is ready. Open it in your browser, and your first Foldkit application is running.
+Vite prints a local URL when the server is ready. Open it in your browser to run the application.
 
 ## Find Your Way Around {#project-structure}
 

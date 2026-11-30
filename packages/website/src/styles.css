@@ -61,8 +61,13 @@
 }
 
 :root {
-  --header-height: calc(3.5rem + env(safe-area-inset-top, 0px));
-  --mobile-toc-height: 2.75rem;
+  --site-nav-height: 3.5rem;
+  --status-banner-height: calc(4.75rem + 1px);
+  --site-header-height: calc(
+    var(--site-nav-height) + var(--status-banner-height) +
+      env(safe-area-inset-top, 0px)
+  );
+  --mobile-toc-height: calc(2.75rem + 1px);
   --docs-max-width: 90rem;
   --docs-content-width: 58rem;
   --code-foreground: #1f2328;
@@ -74,9 +79,16 @@ html.dark {
   --code-background: #0d1117;
 }
 
+@media (min-width: 26rem) {
+  :root {
+    --status-banner-height: calc(3.5rem + 1px);
+  }
+}
+
 @media (min-width: theme(--breakpoint-md)) {
   :root {
-    --header-height: calc(4rem + env(safe-area-inset-top, 0px));
+    --site-nav-height: 4rem;
+    --status-banner-height: calc(2.25rem + 1px);
   }
 }
 
@@ -94,7 +106,9 @@ html.dark {
   html {
     @apply bg-cream dark:bg-gray-900;
     color-scheme: light;
-    scroll-padding-top: calc(var(--header-height) + var(--mobile-toc-height));
+    scroll-padding-top: calc(
+      var(--site-header-height) + var(--mobile-toc-height)
+    );
   }
 
   html.dark {
@@ -347,7 +361,7 @@ html.dark {
 
   @media (min-width: theme(--breakpoint-lg)) {
     .demo-viewport-constraint {
-      max-height: calc(100vh - var(--header-height) - 2rem);
+      max-height: calc(100vh - var(--site-header-height) - 2rem);
       display: flex;
       flex-direction: column;
     }

@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> We no longer recommend starting new projects with Foldkit 0.x. Active frontend development is happening in [Effect UI](https://ui.effect.website/), now in public preview. Effect UI will be the frontend foundation of Foldkit as it evolves into Effect's full-stack application framework.
+>
+> Foldkit 0.x documentation and examples are available for existing applications. We'll keep fixing critical bugs at least until Effect UI ships with an upgrade guide. Read [Foldkit Joins Effect](https://foldkit.dev/blog/foldkit-joins-effect) for more.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="packages/website/public/logo-dark.svg">
@@ -13,29 +18,20 @@
 <h3 align="center">Build faster. Understand what ships.</h3>
 
 <p align="center">
-  <a href="https://foldkit.dev"><strong>Documentation</strong></a> · <a href="https://foldkit.dev/introduction/why-foldkit"><strong>Why Foldkit</strong></a> · <a href="https://foldkit.dev/example-apps"><strong>Examples</strong></a> · <a href="https://foldkit.dev/get-started"><strong>Get Started</strong></a> · <a href="https://discord.gg/kav8VNxqGm"><strong>Discord</strong></a>
+  <a href="https://foldkit.dev/core/architecture"><strong>Documentation</strong></a> · <a href="https://foldkit.dev/introduction/why-foldkit"><strong>Why Foldkit</strong></a> · <a href="https://foldkit.dev/example-apps"><strong>Examples</strong></a> · <a href="https://discord.gg/kav8VNxqGm"><strong>Discord</strong></a>
 </p>
 
 ---
 
-Foldkit is a TypeScript frontend framework built on [Effect](https://effect.website/). It makes state and side effects explicit, so your team and AI agents can build features faster, trace behavior, and test changes with confidence.
+Foldkit 0.x is a TypeScript frontend framework built on [Effect](https://effect.website/). It makes state and side effects explicit, so your team and AI agents can build features faster, trace behavior, and test changes with confidence.
 
 React, Vue, Svelte, and Solid solve rendering and leave the architecture to you. Foldkit gives you the architecture, so you can focus on your domain.
 
 Foldkit uses [The Elm Architecture](https://guide.elm-lang.org/architecture/). Application state does not live in component instances or hook lifecycles. The Model is the single source of truth, and every transition stays visible in update. That discipline is a real commitment. Foldkit works best when the team wants one architecture across the application and is ready to build on Effect throughout. [Coming from React?](https://foldkit.dev/react/coming-from-react)
 
-> [!NOTE]
-> Foldkit is pre-1.0 and under active development. The architecture is settled and the core API is stable in practice, but breaking changes may occur in minor releases. See the [roadmap](https://foldkit.dev/introduction/roadmap).
+## Foldkit 0.x Setup Reference
 
-## Get Started
-
-Scaffold a browser-only app, a statically generated site, or a server-rendered app with `create-foldkit-app`:
-
-```bash
-npx create-foldkit-app@latest
-```
-
-The [Get Started guide](https://foldkit.dev/get-started) covers the generated project and how to run it.
+The [setup guide](https://foldkit.dev/get-started) documents the CLI, generated project structure, and compatible dependencies.
 
 ## Counter
 

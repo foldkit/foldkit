@@ -9,6 +9,7 @@ import { Icon } from '../../icon'
 import { Link } from '../../link'
 import {
   aiOverviewRouter,
+  blogPostRouter,
   comingFromReactRouter,
   coreArchitectureRouter,
   coreDevToolsRouter,
@@ -19,7 +20,6 @@ import {
   effectAtomComparisonRouter,
   exampleDetailRouter,
   examplesRouter,
-  getStartedRouter,
   routingAndNavigationRouter,
   testingRouter,
   typingTerminalRouter,
@@ -67,7 +67,6 @@ const glyph = (symbol: string, offsetY?: string): Html =>
 // VIEW
 
 export const contentView = (
-  renderCopyButton: CodeBlock.RenderCopyButton,
   renderSnippet: CodeBlock.RenderSnippet,
   demoTabsView: Html,
   emailSignupView: Html,
@@ -80,12 +79,7 @@ export const contentView = (
   return h.div(
     [h.Class('isolate overflow-x-clip')],
     [
-      heroSection(
-        renderCopyButton,
-        playgroundMenuView,
-        maybeGitHubStarCount,
-        h,
-      ),
+      heroSection(maybeGitHubStarCount, h),
       glyph('{ }'),
       promiseSection(),
       glyph('??'),
@@ -99,9 +93,9 @@ export const contentView = (
       glyph('[ ]'),
       includedSection(),
       glyph('=>'),
-      demoSection(demoTabsView),
+      demoSection(demoTabsView, playgroundMenuView),
       glyph('( )'),
-      fitSection(),
+      applicationPatternsSection(),
       glyph('...', '-translate-y-1/3'),
       trustSection(),
       glyph('~~'),
@@ -125,8 +119,6 @@ const viewOnGitHubButton = (
   )
 
 // HERO
-
-const INSTALL_COMMAND = 'npx create-foldkit-app@latest'
 
 const heroProjectLink = (
   href: string,
@@ -161,8 +153,6 @@ const heroProjectLinks = (maybeGitHubStarCount: Option.Option<number>): Html =>
   )
 
 const heroSection = (
-  renderCopyButton: CodeBlock.RenderCopyButton,
-  playgroundMenuView: Html,
   maybeGitHubStarCount: Option.Option<number>,
   h: HtmlBuilder<Message>,
 ): Html => {
@@ -183,10 +173,10 @@ const heroSection = (
               ),
             ],
             [
-              'Build faster. ',
+              'Foldkit is becoming ',
               h.span(
                 [h.Class('block text-accent-700 dark:text-accent-500')],
-                ['Understand what ships.'],
+                ['Effect’s full-stack application framework.'],
               ),
             ],
           ),
@@ -197,31 +187,22 @@ const heroSection = (
               ),
             ],
             [
-              'Foldkit is a TypeScript frontend framework built on Effect. It makes state and side effects explicit, so your team and AI agents can build features faster, trace behavior, and test changes with confidence.',
-            ],
-          ),
-          h.div(
-            [h.Class('mt-8')],
-            [
-              CodeBlock.view(
-                'home-install-command',
-                INSTALL_COMMAND,
-                'Copy install command',
-                renderCopyButton,
-                {
-                  className: 'max-w-fit [&_pre]:text-xs [&_pre]:md:text-sm',
-                  copyButtonPositionClass: 'top-1/2 -translate-y-1/2 right-2',
-                },
-              ),
+              'Active frontend development is happening in Effect UI, now in public preview. Effect UI will be Foldkit’s frontend foundation.',
             ],
           ),
           h.div(
             [h.Class('mt-8 flex flex-col sm:flex-row items-start gap-4')],
             [
-              playgroundMenuView,
               h.a(
-                [h.Href(coreArchitectureRouter()), h.Class('cta-secondary')],
-                ['Learn the architecture', Icon.arrowRight('w-5 h-5')],
+                [h.Href(Link.effectUi), h.Class('cta-primary')],
+                ['Explore Effect UI', Icon.arrowRight('w-5 h-5')],
+              ),
+              h.a(
+                [
+                  h.Href(blogPostRouter({ postSlug: 'foldkit-joins-effect' })),
+                  h.Class('cta-secondary'),
+                ],
+                ['Read Foldkit Joins Effect', Icon.arrowRight('w-5 h-5')],
               ),
             ],
           ),
@@ -334,7 +315,7 @@ const promiseSection = (): Html =>
                 'font-sans font-medium text-3xl md:text-4xl text-gray-900 dark:text-white mb-3 text-balance',
               ),
             ],
-            ['Declare behavior. Ship. Repeat.'],
+            ['Foldkit 0.x architecture'],
           ),
           ih.p(
             [
@@ -343,7 +324,7 @@ const promiseSection = (): Html =>
               ),
             ],
             [
-              'React, Vue, Svelte, and Solid solve rendering and leave the architecture to you. Foldkit gives you the architecture, so you can focus on your domain.',
+              'The docs and examples below cover the Foldkit 0.x architecture for state, effects, and views.',
             ],
           ),
           ih.div(
@@ -373,7 +354,7 @@ const promiseSection = (): Html =>
 
 // DEMOS
 
-const demoSection = (demoTabsView: Html): Html =>
+const demoSection = (demoTabsView: Html, playgroundMenuView: Html): Html =>
   ih.section(
     [ih.Id('peek-inside'), ih.Class('landing-section')],
     [
@@ -399,6 +380,7 @@ const demoSection = (demoTabsView: Html): Html =>
             ],
           ),
           ih.div([ih.Class('demo-viewport-constraint')], [demoTabsView]),
+          ih.div([ih.Class('mt-8')], [playgroundMenuView]),
         ],
       ),
     ],
@@ -853,9 +835,9 @@ const devToolsSection = (
     ],
   )
 
-// FIT
+// APPLICATION PATTERNS
 
-const fitSection = (): Html =>
+const applicationPatternsSection = (): Html =>
   ih.section(
     [ih.Id('who-its-for'), ih.Class('landing-section')],
     [
@@ -869,7 +851,7 @@ const fitSection = (): Html =>
                 'font-sans font-medium text-3xl md:text-4xl text-gray-900 dark:text-white mb-3 text-balance',
               ),
             ],
-            ['Architectural fit.'],
+            ['Working with Foldkit 0.x'],
           ),
           ih.p(
             [
@@ -878,7 +860,7 @@ const fitSection = (): Html =>
               ),
             ],
             [
-              'Foldkit uses ',
+              'Foldkit 0.x uses ',
               ih.a(
                 [
                   ih.Href(Link.elmArchitecture),
@@ -896,7 +878,7 @@ const fitSection = (): Html =>
               ),
             ],
             [
-              'That discipline is a real commitment. Foldkit works best when the team wants one architecture across the application and is ready to build on Effect throughout.',
+              'The same Model and update loop drive the application in the browser and during server rendering.',
             ],
           ),
           ih.div(
@@ -911,21 +893,21 @@ const fitSection = (): Html =>
                         'font-sans font-medium text-2xl text-gray-900 dark:text-white mb-6 text-balance',
                       ),
                     ],
-                    ['A strong fit'],
+                    ['Application patterns'],
                   ),
                   ih.ul(
                     [ih.Role('list'), ih.Class('list-none')],
                     [
-                      audienceForItem(
-                        'Effect developers who need a frontend',
-                        'Your backend already uses Effect. Foldkit carries Schema, services, Streams, and scoped resources into frontend architecture.',
+                      applicationPatternItem(
+                        'Sharing Effect services',
+                        'Foldkit carries Schema, services, Streams, and scoped resources into the frontend.',
                       ),
-                      audienceForItem(
+                      applicationPatternItem(
                         'Applications with complex state',
                         'Auth flows, real-time data, and multi-step forms become explicit states and transitions instead of effects and refs spread across the tree.',
                       ),
-                      audienceForItem(
-                        'Teams that want shared conventions',
+                      applicationPatternItem(
+                        'Shared conventions across features',
                         'One pattern for state, effects, and views gives features a known shape and reviews a common vocabulary.',
                       ),
                     ],
@@ -941,22 +923,22 @@ const fitSection = (): Html =>
                         'font-sans font-medium text-2xl text-gray-900 dark:text-white mb-6 text-balance',
                       ),
                     ],
-                    ['Think twice when'],
+                    ['Integration options'],
                   ),
                   ih.ul(
                     [ih.Role('list'), ih.Class('list-none')],
                     [
-                      audienceNotItem(
-                        'Large existing React codebases',
-                        'Moving the whole app to Foldkit means a rewrite. Runtime.embed lets you add a Foldkit widget to the existing app.',
+                      applicationPatternItem(
+                        'Existing React codebases',
+                        'Runtime.embed lets you run a Foldkit widget inside a React application.',
                       ),
-                      audienceNotItem(
-                        'Projects that need the React ecosystem',
-                        'The application depends on React component libraries, Next.js, or middleware built for that stack. Foldkit uses different foundations.',
+                      applicationPatternItem(
+                        'Server-rendered routes',
+                        'Render a route for each request, then hydrate it in the browser.',
                       ),
-                      audienceNotItem(
-                        'Sites that are mostly static content',
-                        'Content-first tools like Astro suit sites that are mostly prose. Foldkit can render on the server, but is built for applications.',
+                      applicationPatternItem(
+                        'Static deployments',
+                        'Prerender routes at build time and serve the generated HTML from a static host.',
                       ),
                     ],
                   ),
@@ -991,45 +973,13 @@ const fitSection = (): Html =>
     ],
   )
 
-const audienceForItem = (title: string, description: string): Html =>
+const applicationPatternItem = (title: string, description: string): Html =>
   ih.li(
     [ih.Class('mb-5 flex gap-3')],
     [
       ih.div(
         [ih.Class('shrink-0 mt-0.5 text-accent-700 dark:text-accent-400')],
         [Icon.check('w-5 h-5')],
-      ),
-      ih.div(
-        [],
-        [
-          ih.h3(
-            [
-              ih.Class(
-                'text-base font-medium text-gray-900 dark:text-white mb-1',
-              ),
-            ],
-            [title],
-          ),
-          ih.p(
-            [
-              ih.Class(
-                'font-book text-gray-700 dark:text-gray-300 leading-relaxed',
-              ),
-            ],
-            [description],
-          ),
-        ],
-      ),
-    ],
-  )
-
-const audienceNotItem = (title: string, description: string): Html =>
-  ih.li(
-    [ih.Class('mb-5 flex gap-3')],
-    [
-      ih.div(
-        [ih.Class('shrink-0 mt-0.5 text-gray-500 dark:text-gray-500')],
-        [Icon.close('w-5 h-5')],
       ),
       ih.div(
         [],
@@ -1070,7 +1020,7 @@ const trustSection = (): Html =>
                 'font-sans font-medium text-3xl md:text-4xl text-gray-900 dark:text-white mb-3 text-balance',
               ),
             ],
-            ['Project status.'],
+            ['Foldkit 0.x project status'],
           ),
           ih.p(
             [
@@ -1079,7 +1029,7 @@ const trustSection = (): Html =>
               ),
             ],
             [
-              'Foldkit is pre-1.0 and under active development. The links below show the current version and what is ready to use today.',
+              'We no longer recommend starting new projects with Foldkit 0.x. We’ll keep fixing critical bugs in Foldkit 0.x at least until Effect UI ships with an upgrade guide.',
             ],
           ),
           ih.ul(
@@ -1215,7 +1165,7 @@ const finalCtaSection = (
                         'font-sans font-medium text-3xl md:text-4xl text-gray-900 dark:text-white mb-4 text-balance',
                       ),
                     ],
-                    ['Start building.'],
+                    ['Foldkit 0.x resources'],
                   ),
                   ih.p(
                     [
@@ -1224,7 +1174,7 @@ const finalCtaSection = (
                       ),
                     ],
                     [
-                      'Scaffold an application, define the Model, and make the first state transition explicit.',
+                      'Find documentation, API references, and examples for existing Foldkit applications.',
                     ],
                   ),
                   ih.div(
@@ -1235,8 +1185,11 @@ const finalCtaSection = (
                     ],
                     [
                       ih.a(
-                        [ih.Href(getStartedRouter()), ih.Class('cta-primary')],
-                        ['Get started', Icon.arrowRight('w-5 h-5')],
+                        [
+                          ih.Href(coreArchitectureRouter()),
+                          ih.Class('cta-primary'),
+                        ],
+                        ['Browse Foldkit 0.x docs', Icon.arrowRight('w-5 h-5')],
                       ),
                       viewOnGitHubButton(maybeGitHubStarCount),
                     ],
