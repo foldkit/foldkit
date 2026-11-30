@@ -30,27 +30,33 @@ The goal is to make building a whole product with Effect feel as cohesive and po
 
 Personally, I'm thrilled to work as part of the Effect team. It's been a dream of mine.
 
+> **November 30, 2026 update.** [Effect UI](https://ui.effect.website/) is now in public preview. Active frontend development is happening in Effect UI, which will be the frontend foundation for Foldkit's full-stack framework.
+>
+> We no longer recommend starting new projects with Foldkit 0.x. For existing Foldkit 0.x applications, we'll keep fixing critical bugs at least until Effect UI ships with an upgrade guide. The [documentation](/core/architecture) and [examples](/example-apps) are available.
+>
+> The Q&A below reflects the original November 19 announcement.
+
 ## Q&A
 
 ### What happens to the current Foldkit frontend framework?
 
-Feature development for Foldkit 0.x has paused. Active frontend development is happening in Effect UI. We'll keep fixing critical bugs in Foldkit 0.x at least until Effect UI ships with an upgrade guide.
+Feature development will pause as we shift that work to the new frontend foundation. We'll keep fixing critical bugs at least until it ships with an upgrade guide.
 
 ### Should I keep building with Foldkit or start a new project with it?
 
-You can keep using Foldkit 0.x for existing applications. The [documentation](/core/architecture) and [examples](/example-apps) are available. We no longer recommend starting new projects with Foldkit 0.x. For new frontend work, explore [Effect UI](https://ui.effect.website/), now in public preview.
+Yes. If you build a Foldkit app today, we'll give you an upgrade path to the new frontend foundation.
 
 ### What is the new frontend foundation?
 
-[Effect UI](https://ui.effect.website/) is a frontend library built on Effect and the Elm Architecture. It provides composable, host-agnostic primitives for building user interfaces and will be the frontend foundation for Foldkit's full-stack framework.
+The new frontend foundation will be part of Effect itself and the basis for Foldkit's full-stack framework. It will provide composable, host-agnostic, Elm-inspired primitives for building user interfaces with Effect. It keeps what people like about Foldkit today while addressing the rough edges.
 
 ### Will existing applications need to be migrated or rewritten?
 
-Moving a Foldkit 0.x application to Effect UI should feel like a major upgrade. There will be API changes, some of them substantial, and we'll publish upgrade guidance as it takes shape.
+Migrated, yes. Rewritten, no. Moving to the new frontend foundation should feel like a major Foldkit upgrade, not like adopting a new framework. There will be API changes, some of them substantial, and we'll publish upgrade guides as they take shape.
 
 ### What happens to the Blocks and Layers preview release?
 
-The Blocks and Layers preview won't ship. That work is part of the transition to Effect UI.
+The Blocks and Layers preview won't ship. That work will be absorbed into the new frontend foundation.
 
 ---
 
