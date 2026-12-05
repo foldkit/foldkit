@@ -30,6 +30,12 @@ The goal is to make building a whole product with Effect feel as cohesive and po
 
 Personally, I'm thrilled to work as part of the Effect team. It's been a dream of mine.
 
+> **November 30, 2026 update.** [Effect UI](https://ui.effect.website/) is now in public preview. Active frontend development is happening in Effect UI, which will be the frontend foundation for Foldkit's full-stack framework.
+>
+> We no longer recommend starting new projects with Foldkit 0.x. For existing Foldkit 0.x applications, we'll keep fixing critical bugs at least until Effect UI ships with an upgrade guide. The [documentation](/core/architecture) and [examples](/example-apps) are available.
+>
+> The Q&A below reflects the original November 19 announcement.
+
 ## Q&A
 
 ### What happens to the current Foldkit frontend framework?

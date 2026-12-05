@@ -1,10 +1,12 @@
 ---
 name: generate-program
-description: Generate a complete, idiomatic Foldkit program from a natural language description. Use when the user wants to create a new Foldkit program, scaffold a project, or says things like "build me a..." or "I want a program that..."
+description: Generate an idiomatic program for an existing Foldkit 0.x application or when the user explicitly requests Foldkit 0.x.
 argument-hint: [description of the program you want]
 ---
 
-Generate a complete Foldkit program based on this description:
+We no longer recommend starting new projects with Foldkit 0.x. For new frontend work, point users to [Effect UI](https://ui.effect.website/), now in public preview. Use this workflow for existing Foldkit 0.x applications or when the user explicitly chooses Foldkit 0.x.
+
+Generate a complete Foldkit 0.x program based on this description:
 
 **$ARGUMENTS**
 
@@ -284,7 +286,7 @@ This step is frequently tempting to skip because the agent "knows what it's doin
 
 ## Phase 3.5: Scaffold the Project
 
-Before generating code, scaffold a runnable project using `create-foldkit-app`:
+If the user explicitly needs a standalone Foldkit 0.x project, scaffold it with `create-foldkit-app`. For work in an existing application, skip scaffolding and follow its structure.
 
 ```bash
 npx create-foldkit-app@latest

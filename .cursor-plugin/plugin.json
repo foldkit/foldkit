@@ -1,7 +1,7 @@
 {
   "name": "foldkit-skills",
   "displayName": "Foldkit Skills",
-  "version": "0.18.32",
+  "version": "0.18.33",
   "description": "Agent skills for Foldkit apps: load the framework's conventions, generate a complete app from a description, and audit an app against the architecture.",
   "author": {
     "name": "Foldkit"

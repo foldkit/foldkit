@@ -121,17 +121,12 @@ export const view = (): Html =>
     [
       pageTitle('examples', 'Examples'),
       para(
-        'Each example is available as a starter template via ',
-        ih.a(
-          [ih.Href(Link.createFoldkitApp), ih.Class('link-accent')],
-          ['Create Foldkit App'],
-        ),
-        '. Pick one that matches what you’re building, or start with Counter and work your way up. See ',
+        'Browse Foldkit 0.x examples for patterns you can use in existing applications. To run a starter template locally, see the ',
         ih.a(
           [ih.Href(getStartedRouter()), ih.Class('link-accent')],
-          ['Get Started'],
+          ['setup guide'],
         ),
-        ' to get up and running.',
+        '.',
       ),
       examplesTable(),
     ],

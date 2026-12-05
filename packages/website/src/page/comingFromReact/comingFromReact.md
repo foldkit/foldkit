@@ -152,5 +152,5 @@ When a test resolves Commands inline, both APIs stay synchronous and need no jsd
 :::
 
 :::Faq{id="faq-where-to-start" question="I’m sold. Where do I start?"}
-Start with [Get Started](/get-started), then read the [Counter Example](/core/counter-example) for a detailed walkthrough of Model, Messages, update, and view.
+For a walkthrough of the Model, Messages, update, and view in Foldkit 0.x, read the [Counter Example](/core/counter-example). For new frontend work, explore [Effect UI](https://ui.effect.website/), now in public preview.
 :::

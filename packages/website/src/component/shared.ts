@@ -4,12 +4,40 @@ import { Html, type HtmlBuilder, inertHtml as ih } from 'foldkit/html'
 
 import { formatStarCount } from '../githubStars'
 import { Icon } from '../icon'
+import { Link } from '../link'
 import {
   aboutRouter,
   contactRouter,
   contentApiRouter,
   privacyRouter,
 } from '../route'
+
+export const projectStatusBanner: Html = ih.aside(
+  [
+    ih.AriaLabel('Foldkit project status'),
+    ih.Class(
+      'shrink-0 border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-sm leading-5 text-amber-950 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-100',
+    ),
+  ],
+  [
+    ih.p(
+      [],
+      [
+        'We no longer recommend starting new projects with Foldkit 0.x. Explore ',
+        ih.a(
+          [
+            ih.Href(Link.effectUi),
+            ih.Class(
+              'whitespace-nowrap rounded-sm font-semibold underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2',
+            ),
+          ],
+          ['Effect UI'],
+        ),
+        ', now in public preview.',
+      ],
+    ),
+  ],
+)
 
 export const canaryBanner = (commit: string): Html => {
   const shortCommit = commit.slice(0, 7)

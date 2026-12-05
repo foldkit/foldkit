@@ -1,10 +1,20 @@
 import { Option, pipe } from 'effect'
 import { Calendar, Url } from 'foldkit'
-import { expect, given, role, scene, selector, type } from 'foldkit/scene'
+import {
+  Mount,
+  expect,
+  given,
+  role,
+  scene,
+  selector,
+  type,
+} from 'foldkit/scene'
 import { describe, test } from 'vitest'
 
 import { Deployment } from '../../deployment'
+import { SyncSiteHeaderHeight } from '../../layout/siteHeader'
 import { init, update, view } from '../../main'
+import { Message } from '../../message'
 
 const url = pipe(
   Url.fromString('https://foldkit.dev/newsletter'),
@@ -26,6 +36,10 @@ describe('newsletter', () => {
     scene(
       { update, view },
       given(init(flags, url).model),
+      Mount.resolve(
+        SyncSiteHeaderHeight,
+        Message.CompletedSyncSiteHeaderHeight(),
+      ),
       expect(selector('form')).toHaveAttr(
         'action',
         'https://buttondown.com/api/emails/embed-subscribe/foldkit',

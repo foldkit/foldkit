@@ -24,6 +24,7 @@ import playgroundTypes from 'virtual:playground-types'
 
 import { Tabs } from '@foldkit/ui'
 
+import { Shared } from '../component'
 import { Icon } from '../icon'
 import { exampleDetailRouter, examplesRouter } from '../route'
 import { type ExampleMeta, findBySlug } from './example/meta'
@@ -1009,6 +1010,7 @@ export const view = Submodel.defineView<Model, Message, ViewInputs>(
     return h.div(
       [h.Class('flex flex-col h-screen')],
       [
+        Shared.projectStatusBanner,
         h.main(
           [
             h.Id('main-content'),
