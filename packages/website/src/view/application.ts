@@ -28,7 +28,6 @@ const homeView = (
     model: homeModel,
     view: Home.view,
     viewInputs: {
-      renderCopyButton,
       renderSnippet: SnippetDisclosure.renderer(
         model.snippetDisclosure,
         message => Message.GotSnippetDisclosureMessage({ message }),
@@ -48,7 +47,7 @@ const homeView = (
     model,
     {
       content,
-      mainClassName: 'flex-1 pt-[var(--header-height)]',
+      mainClassName: 'flex-1',
       isPagefindBody: true,
     },
     h,
@@ -65,7 +64,7 @@ const newsletterView = (model: Model, h: HtmlBuilder<Message>) =>
         h,
       ),
       mainClassName:
-        'flex-1 flex items-center justify-center px-6 pb-20 pt-[calc(var(--header-height)+5rem)] md:px-12 lg:px-20',
+        'flex-1 flex items-center justify-center px-6 py-20 md:px-12 lg:px-20',
       isPagefindBody: false,
     },
     h,

@@ -2,13 +2,15 @@
 
 ## What Foldkit Is
 
-Foldkit is an open source TypeScript frontend framework built on [Effect](https://effect.website). It follows The Elm Architecture: an application has one Schema-defined Model, events arrive as Messages, a pure `update` function moves the Model forward, and every side effect is described as data and run by the runtime.
+Foldkit is evolving into Effect's full-stack application framework. [Effect UI](https://ui.effect.website/), now in public preview, will be its frontend foundation.
+
+Foldkit 0.x is an open source TypeScript frontend framework built on [Effect](https://effect.website). It follows The Elm Architecture: an application has one Schema-defined Model, events arrive as Messages, a pure `update` function moves the Model forward, and every side effect is described as data and run by the runtime.
 
 The framework ships routing, server rendering, a headless accessible component library, two test frameworks, DevTools, and a project scaffolder. A Foldkit application is a browser single-page application, optionally prerendered or server rendered.
 
 ## Who Builds It
 
-Foldkit is built by Devin Jameson and developed in the open at [github.com/foldkit/foldkit](https://github.com/foldkit/foldkit). It is a community project, not a company product. There is no paid tier, no hosted service, and nothing to sign up for.
+Devin Jameson started Foldkit and joined the Effect team to develop its full-stack framework. Read [Foldkit Joins Effect](/blog/foldkit-joins-effect) for more. The Foldkit 0.x source is available on [GitHub](https://github.com/foldkit/foldkit).
 
 Everything is released under the MIT license. The published packages are `foldkit`, `@foldkit/ui`, `@foldkit/node`, `@foldkit/devtools`, `@foldkit/devtools-mcp`, `@foldkit/vite-plugin`, `@foldkit/markdown`, `@foldkit/oxlint-plugin`, and `create-foldkit-app`.
 
@@ -20,7 +22,7 @@ Releases go out through Changesets. Every user-visible change to a published pac
 
 ## Project Status
 
-Foldkit is pre-1.0. The architecture is settled and the core API is stable in practice, but minor releases can still change public surface. The [roadmap](/introduction/roadmap) lists the work that gates 1.0, which features are experimental today, and which architectural decisions will not change.
+We no longer recommend starting new projects with Foldkit 0.x. Active frontend development is happening in Effect UI. We'll keep fixing critical bugs in Foldkit 0.x at least until Effect UI ships with an upgrade guide.
 
 ## This Site
 
@@ -30,6 +32,6 @@ The site is also built to be read by agents. Every page is available as Markdown
 
 ## Where to Go Next
 
-- [Get Started](/get-started) creates a project and walks through the generated structure.
+- The [setup guide](/get-started) covers the Foldkit 0.x CLI and generated project structure.
 - [Why Foldkit](/introduction/why-foldkit) explains why Foldkit exists and the principles behind its design.
 - [Contact](/contact) lists the ways to reach the project.

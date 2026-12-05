@@ -28,26 +28,30 @@ const assertSharedStyles = async (
 
   await page.goto('/')
 
-  const getStartedButton = page
-    .locator('header')
-    .getByRole('link', { name: 'Get started' })
-  await expect(getStartedButton).toHaveCSS(
+  const headerEffectUiLink = page
+    .getByRole('link', { name: 'Effect UI', exact: true })
+    .and(page.locator('header .button-accent'))
+  await expect(headerEffectUiLink).toHaveCSS(
     'background-color',
     colors.accentBackground,
   )
-  await expect(getStartedButton).toHaveCSS('color', colors.accentForeground)
-  await expect(getStartedButton).toHaveCSS('font-weight', '400')
+  await expect(headerEffectUiLink).toHaveCSS('color', colors.accentForeground)
+  await expect(headerEffectUiLink).toHaveCSS('font-weight', '400')
 
-  const getStartedStyle = await readAccentStyle(getStartedButton)
+  const headerEffectUiStyle = await readAccentStyle(headerEffectUiLink)
   const landingCta = page
     .locator('main')
-    .getByRole('link', { name: 'Get started' })
-  await expect.poll(() => readAccentStyle(landingCta)).toEqual(getStartedStyle)
+    .getByRole('link', { name: 'Explore Effect UI' })
+  await expect
+    .poll(() => readAccentStyle(landingCta))
+    .toEqual(headerEffectUiStyle)
 
   await page.goto('/ui/button')
 
   const demoButton = page.getByRole('button', { name: 'Click me' })
-  await expect.poll(() => readAccentStyle(demoButton)).toEqual(getStartedStyle)
+  await expect
+    .poll(() => readAccentStyle(demoButton))
+    .toEqual(headerEffectUiStyle)
 
   await page.goto('/core/architecture')
 
