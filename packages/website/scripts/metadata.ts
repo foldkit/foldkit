@@ -19,8 +19,8 @@ export type PageMetadata = Readonly<{
 
 export type ApiModuleNameResolver = (slug: string) => string
 
-const SITE_DESCRIPTION =
-  'Foldkit is a TypeScript frontend framework built on Effect. One Schema-defined Model, explicit effects, typed routing, server rendering, and accessible UI components.'
+export const SITE_DESCRIPTION =
+  'Foldkit is becoming Effect’s full-stack application framework. Its frontend foundation, Effect UI, is in public preview.'
 
 const docs = (
   title: string,
@@ -66,13 +66,13 @@ const METADATA_BY_TAG: Record<StaticRouteTag, PageMetadata> = {
     'FAQ',
   ),
   GetStarted: docs(
-    'Get Started',
-    'Create a Foldkit project from a starter, inspect the generated structure, or add Foldkit to an existing Vite application.',
+    'Setup Reference',
+    'Reference for the Foldkit 0.x scaffolder, generated project structure, and compatible dependencies.',
     'Docs',
   ),
   Roadmap: docs(
     'Roadmap',
-    'Where Foldkit is today, how it got here, the work remaining before 1.0, and the architectural promises that will not change.',
+    'Foldkit’s full-stack direction, the Effect UI public preview, and the maintenance policy for Foldkit 0.x.',
     'Docs',
   ),
   ComingFromReact: docs(

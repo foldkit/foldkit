@@ -108,9 +108,7 @@ export const view = (
       h.main(
         [
           h.Id('main-content'),
-          h.Class(
-            'flex-1 flex flex-col pt-[var(--header-height)] bg-cream dark:bg-gray-900',
-          ),
+          h.Class('flex-1 flex flex-col bg-cream dark:bg-gray-900'),
         ],
         [
           h.keyed('div')(

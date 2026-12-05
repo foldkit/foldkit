@@ -871,6 +871,7 @@ export const update = (model: Model, message: Message) =>
     CompletedInjectSpeedInsights: () => ({ model }),
     CompletedScrollToTop: () => ({ model }),
     CompletedScrollToAnchor: () => ({ model }),
+    CompletedSyncSiteHeaderHeight: () => ({ model }),
     CompletedScrollSidebarActiveLinkIntoView: () => ({ model }),
     CompletedScrollMobileMenuActiveLinkIntoView: () => ({ model }),
     CompletedApplyTheme: () => ({ model }),
