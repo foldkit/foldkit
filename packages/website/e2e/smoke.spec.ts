@@ -63,8 +63,8 @@ test('selects an item from the combobox', async ({ page }) => {
   await page.goto('/')
 
   await page
-    .getByRole('region', { name: 'Hero' })
-    .getByRole('link', { name: 'Learn the architecture' })
+    .getByRole('navigation', { name: 'Primary' })
+    .getByRole('link', { name: 'Docs' })
     .click()
   await expect(page).toHaveURL(/\/core\/architecture$/)
 

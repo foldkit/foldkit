@@ -16,7 +16,7 @@ React isn’t bad. It’s great. It’s also insufficient.
 
 What if there were no decisions to make about how to structure your application? Not because someone took choice away, but because the right answer was the only answer. What if frontend architecture was solved?
 
-That’s Foldkit.
+That’s the approach behind Foldkit 0.x.
 
 ## Power Through Constraints
 
@@ -44,14 +44,6 @@ No other TypeScript framework can make this claim. Most frameworks are readable 
 
 The same property that makes Foldkit apps legible to new developers makes them legible to AI. When patterns are predictable and explicit (one state tree, one update loop, typed everything), AI assistants produce reliable code without constant correction. This isn’t a feature designed for AI. It’s a natural consequence of the architecture.
 
-## Build Your Product, Not Your Architecture
+## Application Structure {#build-your-product-not-your-architecture}
 
-Frontend development should be about solving domain problems, not architectural ones. Time spent debating state management, hand-selecting libraries for basic functionality, and carefully enforcing conventions is pure overhead. Now, you can just spin up a Foldkit application and start modeling behavior.
-
-So here’s the big claim: Foldkit models the frontend so you can model everything else. State, events, transitions, effects, streams, resource management. All accounted for. All connected. All typed. All in one place.
-
-Frontend architecture is solved. The only question left is, what are you going to create?
-
-See you on GitHub,
-
-Devin
+Foldkit 0.x gives existing applications a shared structure for state, events, transitions, effects, streams, and resource management. Explore the [example applications](/example-apps) to see how those pieces fit together.

@@ -17,6 +17,7 @@ import {
   maybeCoverMimeType,
 } from './blogPosts'
 import {
+  SITE_DESCRIPTION,
   type ApiModuleNameResolver,
   type PageMetadata,
   routeToMetadata,
@@ -375,8 +376,7 @@ export const generateOgImages = (
 
 const SITE_NAME = 'Foldkit'
 
-const HOMEPAGE_FULL_TITLE =
-  'Foldkit | TypeScript Frontend Framework Built on Effect'
+const HOMEPAGE_FULL_TITLE = 'Foldkit | Evolving with Effect'
 
 const generatedOgImageAlt = (metadata: PageMetadata): string => {
   if (metadata.title === SITE_NAME) {
@@ -400,8 +400,7 @@ export const ORGANIZATION_SCHEMA = {
   name: 'Foldkit',
   url: SITE_URL,
   logo: `${SITE_URL}/logo.svg`,
-  description:
-    'Foldkit is an open source TypeScript frontend framework built on Effect, developed in the open on GitHub.',
+  description: SITE_DESCRIPTION,
   sameAs: [
     'https://github.com/foldkit/foldkit',
     'https://www.npmjs.com/package/foldkit',
@@ -427,11 +426,11 @@ export const ORGANIZATION_SCHEMA = {
 const SOFTWARE_APPLICATION_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'Foldkit',
+  name: 'Foldkit 0.x',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Web',
   description:
-    'Foldkit is a TypeScript frontend framework built on Effect. One Schema-defined Model, explicit effects, typed routing, server rendering, and accessible UI components.',
+    'Foldkit 0.x is a TypeScript frontend framework built on Effect. The documentation and examples support existing applications.',
   url: SITE_URL,
   author: { '@id': ORGANIZATION_ID },
   programmingLanguage: 'TypeScript',
@@ -448,8 +447,7 @@ const WEBSITE_SCHEMA = {
   name: 'Foldkit',
   url: SITE_URL,
   publisher: { '@id': ORGANIZATION_ID },
-  description:
-    'Foldkit is a TypeScript frontend framework built on Effect. One Schema-defined Model, explicit effects, typed routing, server rendering, and accessible UI components.',
+  description: SITE_DESCRIPTION,
 }
 
 const jsonLdTag = (schema: Record<string, unknown>): string =>

@@ -1,5 +1,11 @@
 # foldkit
 
+## 0.171.1
+
+### Patch Changes
+
+- [#1970](https://github.com/foldkit/foldkit/pull/1970) [`0e62405`](https://github.com/foldkit/foldkit/commit/0e624057ebf5c71ec1116ead9a98e3726fe4a73b) Thanks [@devinjameson](https://github.com/devinjameson)! - Update the package READMEs to point new frontend projects to the Effect UI public preview and document the status of Foldkit 0.x.
+
 ## 0.171.0
 
 ### Minor Changes

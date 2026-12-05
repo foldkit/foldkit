@@ -61,6 +61,7 @@ import {
   TableOfContents,
   ThemeSelector,
 } from '../view'
+import { siteHeader } from './siteHeader'
 
 const PagefindBody = ih.DataAttribute('pagefind-body', '')
 const PagefindIgnore = ih.DataAttribute('pagefind-ignore', '')
@@ -68,11 +69,11 @@ const LlmIgnore = ih.DataAttribute('llm-ignore', '')
 
 // DOCS HEADER
 
-export const headerView = (model: Model, h: HtmlBuilder<Message>) =>
-  h.header(
+const navigationView = (model: Model, h: HtmlBuilder<Message>) =>
+  h.div(
     [
       h.Class(
-        'fixed top-0 inset-x-0 z-50 h-[var(--header-height)] pt-[env(safe-area-inset-top,0px)] bg-cream dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 transform-gpu',
+        'h-[var(--site-nav-height)] bg-cream dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800',
       ),
     ],
     [
@@ -153,6 +154,9 @@ export const headerView = (model: Model, h: HtmlBuilder<Message>) =>
       ),
     ],
   )
+
+export const headerView = (model: Model, h: HtmlBuilder<Message>) =>
+  siteHeader(navigationView(model, h), h)
 
 // DOCS FOOTER
 
@@ -1186,7 +1190,7 @@ export const view = (
       h.div(
         [
           h.Class(
-            clsx('docs-shell flex flex-1 pt-[var(--header-height)] md:pl-64', {
+            clsx('docs-shell flex flex-1 md:pl-64', {
               'xl:pr-64': Option.isSome(currentPageTableOfContents),
             }),
           ),

@@ -142,7 +142,7 @@ export type DocsSection = Readonly<{
 export const getStartedPage: NavPage = {
   _tag: 'GetStarted',
   href: getStartedRouter(),
-  label: 'Get Started',
+  label: 'Setup Reference',
 }
 
 export const docsSections: ReadonlyArray<DocsSection> = [

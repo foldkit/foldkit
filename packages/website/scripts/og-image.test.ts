@@ -159,26 +159,24 @@ describe('injectMetaTags', () => {
     )
 
     it('uses the landing title and description throughout the head', () => {
+      expect(html).toContain('<title>Foldkit | Evolving with Effect</title>')
       expect(html).toContain(
-        '<title>Foldkit | TypeScript Frontend Framework Built on Effect</title>',
+        'name="description" content="Foldkit is becoming Effect’s full-stack application framework. Its frontend foundation, Effect UI, is in public preview."',
       )
       expect(html).toContain(
-        'name="description" content="Foldkit is a TypeScript frontend framework built on Effect. One Schema-defined Model, explicit effects, typed routing, server rendering, and accessible UI components."',
+        'property="og:title" content="Foldkit | Evolving with Effect"',
       )
       expect(html).toContain(
-        'property="og:title" content="Foldkit | TypeScript Frontend Framework Built on Effect"',
+        'name="twitter:title" content="Foldkit | Evolving with Effect"',
       )
       expect(html).toContain(
-        'name="twitter:title" content="Foldkit | TypeScript Frontend Framework Built on Effect"',
+        'property="og:image:alt" content="Foldkit | Evolving with Effect"',
       )
       expect(html).toContain(
-        'property="og:image:alt" content="Foldkit | TypeScript Frontend Framework Built on Effect"',
+        'name="twitter:image:alt" content="Foldkit | Evolving with Effect"',
       )
       expect(html).toContain(
-        'name="twitter:image:alt" content="Foldkit | TypeScript Frontend Framework Built on Effect"',
-      )
-      expect(html).toContain(
-        '"description":"Foldkit is a TypeScript frontend framework built on Effect. One Schema-defined Model, explicit effects, typed routing, server rendering, and accessible UI components."',
+        '"description":"Foldkit is becoming Effect’s full-stack application framework. Its frontend foundation, Effect UI, is in public preview."',
       )
     })
 

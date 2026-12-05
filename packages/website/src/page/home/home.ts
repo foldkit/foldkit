@@ -72,11 +72,10 @@ const lazyNotePlayerDemo = createLazy()
 
 const VIEWPORT_PADDING = 16
 
-// NOTE: mirrors the md+ CSS --header-height (4rem); the variable's
-// env(safe-area-inset-top) term is not readable from static config.
-const MD_HEADER_HEIGHT = 64
-
-const HEADER_CLEARANCE = MD_HEADER_HEIGHT + VIEWPORT_PADDING
+const NAVIGATION_HEIGHT = 64
+const WRAPPED_BANNER_HEIGHT = 77
+const HEADER_CLEARANCE =
+  NAVIGATION_HEIGHT + WRAPPED_BANNER_HEIGHT + VIEWPORT_PADDING
 
 const PLAYGROUND_MENU_ANCHOR = {
   placement: 'bottom-start' as const,
@@ -169,7 +168,6 @@ const playgroundMenuView = (
   })
 
 type ViewInputs = Readonly<{
-  renderCopyButton: CodeBlock.RenderCopyButton
   renderSnippet: CodeBlock.RenderSnippet
   isNarrowViewport: boolean
   maybeGitHubStarCount: Option.Option<number>
@@ -249,7 +247,6 @@ export const view = Submodel.defineView<Model, Message, ViewInputs>(
     })
 
     const content = contentView(
-      viewInputs.renderCopyButton,
       viewInputs.renderSnippet,
       demoTabsView,
       Shared.emailSignupContent(
