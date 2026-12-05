@@ -5,16 +5,17 @@ import { Icon } from '../icon'
 import { Link } from '../link'
 import { Message } from '../message'
 import { type Model } from '../model'
-import { getStartedRouter, homeRouter } from '../route'
+import { homeRouter } from '../route'
 import { HeaderNav, Search, Sidebar, ThemeSelector } from '../view'
+import { siteHeader } from './siteHeader'
 
 const PagefindBody = ih.DataAttribute('pagefind-body', '')
 
-const headerView = (model: Model, h: HtmlBuilder<Message>) =>
-  h.header(
+const navigationView = (model: Model, h: HtmlBuilder<Message>) =>
+  h.div(
     [
       h.Class(
-        'fixed top-0 inset-x-0 z-50 h-[var(--header-height)] pt-[env(safe-area-inset-top,0px)] bg-cream/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 px-4 md:px-6 flex items-center justify-between',
+        'h-[var(--site-nav-height)] border-b border-gray-200 dark:border-gray-800 px-4 md:px-6 flex items-center justify-between',
       ),
     ],
     [
@@ -31,7 +32,6 @@ const headerView = (model: Model, h: HtmlBuilder<Message>) =>
                 h.Height('200'),
                 h.Class('h-6 md:h-8 w-auto dark:invert'),
               ]),
-              Shared.betaTag,
             ],
           ),
           HeaderNav.view(model.route, 'hidden sm:flex items-center gap-6', h),
@@ -55,12 +55,12 @@ const headerView = (model: Model, h: HtmlBuilder<Message>) =>
           Shared.headerGroupDivider('hidden sm:block mx-3'),
           h.a(
             [
-              h.Href(getStartedRouter()),
+              h.Href(Link.effectUi),
               h.Class(
                 'button-accent inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm',
               ),
             ],
-            ['Get started', Icon.arrowRight('w-4 h-4')],
+            ['Effect UI', Icon.arrowRight('w-4 h-4')],
           ),
           h.button(
             [
@@ -120,7 +120,7 @@ export const view = (
     [h.Class('flex flex-col min-h-screen')],
     [
       Shared.skipNavLink,
-      headerView(model, h),
+      siteHeader(navigationView(model, h), h),
       Search.dialogView(model, h),
       Sidebar.mobileView(model, h),
       h.main(

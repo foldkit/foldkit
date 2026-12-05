@@ -1,5 +1,6 @@
 import { Array, Option, Order, String, pipe } from 'effect'
 
+import { Link } from '../src/link'
 import { type AppRoute, SITE_URL } from '../src/route'
 import { type PageMetadata } from './metadata'
 
@@ -411,8 +412,7 @@ const sectionOrder: Order.Order<string> = Order.mapInput(
   sectionRank,
 )
 
-const SITE_BLURB =
-  'Foldkit is a TypeScript frontend framework built on Effect-TS that uses The Elm Architecture: a single Model, pure update, and side effects confined to Commands.'
+const SITE_BLURB = `Foldkit is evolving into Effect’s full-stack application framework. We no longer recommend starting new projects with Foldkit 0.x. Active frontend development is happening in [Effect UI](${Link.effectUi}), now in public preview. Effect UI will be Foldkit’s frontend foundation.`
 
 const renderIndexEntry = (entry: LlmsIndexEntry): string =>
   `- [${entry.metadata.title}](${SITE_URL}${entry.urlPath}): ${entry.metadata.description}`
@@ -434,16 +434,8 @@ const renderIndexSection = (
   return `## ${section}\n\n${Array.join(lines, '\n')}`
 }
 
-const WHEN_TO_USE = `When to use Foldkit:
+const AGENT_RESOURCES = `Working with existing Foldkit 0.x applications:
 
-- Building a browser single-page application in TypeScript around The Elm Architecture: one Schema-defined Model, Messages as facts, a pure update function, and side effects confined to Commands.
-- Extending a codebase that already uses Effect-TS, since Foldkit shares its idioms (Effect, Schema, Match, Option) and its ecosystem.
-- Applications where agents write or audit significant code. Explicit state transitions and Messages-as-data make programs inspectable, and the Story and Scene test frameworks drive them without a browser.
-- Not a fit for: server-only projects with no browser UI, teams staying on React and JSX idioms, or codebases avoiding the Effect ecosystem.
-
-How an agent works with Foldkit:
-
-- Scaffold a new application with \`npm create foldkit-app@latest\` (pnpm, yarn, and bun equivalents work too).
 - Fetch any page below as Markdown by appending \`.md\` to its URL, or by requesting the page URL with \`Accept: text/markdown\`.
 - Connect to a running app through the DevTools MCP server (\`npx @foldkit/devtools-mcp init\`) to inspect the Model, replay history, and dispatch Messages.
 - Install the repository skills from ${SITE_URL}/ai/skills for architecture guidance, program generation, and application audits.`
@@ -481,7 +473,7 @@ export const buildLlmsIndex = (
     ),
   )
 
-  const header = `# Foldkit\n\n> ${SITE_BLURB}\n\nThis index lists every page on the Foldkit documentation site with a short description. Every page is also available as Markdown by appending \`.md\` to its URL (e.g. ${SITE_URL}/get-started.md). A single-file concatenation of every page is available at ${SITE_URL}/llms-full.txt.\n\n${WHEN_TO_USE}`
+  const header = `# Foldkit\n\n> ${SITE_BLURB}\n\nThis index lists every page on the Foldkit documentation site with a short description. Every page is also available as Markdown by appending \`.md\` to its URL (e.g. ${SITE_URL}/get-started.md). A single-file concatenation of every page is available at ${SITE_URL}/llms-full.txt.\n\n${AGENT_RESOURCES}`
 
   return `${header}\n\n${DEVELOPER_RESOURCES_SECTION}\n\n${Array.join(sectionBlocks, '\n\n')}\n`
 }

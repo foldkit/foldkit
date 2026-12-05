@@ -15,6 +15,7 @@ import { describe, test } from 'vitest'
 import { Tabs } from '@foldkit/ui'
 
 import { Deployment } from '../../deployment'
+import { SyncSiteHeaderHeight } from '../../layout/siteHeader'
 import { init, update, view } from '../../main'
 import { Message } from '../../message'
 import * as SnippetDisclosure from '../../snippetDisclosure'
@@ -59,6 +60,10 @@ describe('example detail', () => {
     scene(
       { update, view },
       given(init(flags, url).model),
+      Mount.resolve(
+        SyncSiteHeaderHeight,
+        Message.CompletedSyncSiteHeaderHeight(),
+      ),
       Mount.resolve(
         SnippetDisclosure.MeasureSnippetHeight({
           snippetId: 'example-ssr-source-src/main.ts',
