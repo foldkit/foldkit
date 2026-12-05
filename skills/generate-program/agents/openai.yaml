@@ -1,4 +1,4 @@
 interface:
   display_name: 'Generate Program'
-  short_description: 'Generate an idiomatic Foldkit app from a description'
-  default_prompt: 'Use $generate-program to build a complete Foldkit app from a description.'
+  short_description: 'Generate a program for Foldkit 0.x'
+  default_prompt: 'Use $generate-program to build a program for my Foldkit 0.x application.'

@@ -326,14 +326,18 @@ describe('buildLlmsIndex', () => {
     expect(dialogIndex).toBeLessThan(tabsIndex)
   })
 
-  it('tells agents when to use Foldkit and how to work with the site', () => {
+  it('points new frontend work to Effect UI and helps agents work with existing apps', () => {
     const output = buildLlmsIndex([
       indexEntry('/manifesto', 'Manifesto', 'Why Foldkit exists.', 'Docs'),
     ])
 
-    expect(output).toContain('When to use Foldkit:')
-    expect(output).toContain('Not a fit for:')
-    expect(output).toContain('npm create foldkit-app@latest')
+    expect(output).toContain(
+      'We no longer recommend starting new projects with Foldkit 0.x.',
+    )
+    expect(output).toContain(
+      '[Effect UI](https://ui.effect.website/), now in public preview',
+    )
+    expect(output).toContain('Working with existing Foldkit 0.x applications:')
     expect(output).toContain('Accept: text/markdown')
   })
 

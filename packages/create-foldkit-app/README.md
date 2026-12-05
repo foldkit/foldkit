@@ -1,6 +1,9 @@
 # create-foldkit-app
 
-Scaffolding CLI for new Foldkit applications. Creates a ready-to-run project with Vite, Tailwind CSS, TypeScript, [`@foldkit/vite-plugin`](https://www.npmjs.com/package/@foldkit/vite-plugin) for state-preserving live reload, your choice of rendering mode, and a starter example for SPA scaffolds.
+> [!IMPORTANT]
+> We no longer recommend starting new projects with Foldkit 0.x. Active frontend development is happening in [Effect UI](https://ui.effect.website/), now in public preview.
+
+Scaffolding CLI for Foldkit 0.x. It creates a project with Vite, Tailwind CSS, TypeScript, [`@foldkit/vite-plugin`](https://github.com/foldkit/foldkit/tree/main/packages/vite-plugin-foldkit) for state-preserving live reload, your choice of rendering mode, and a starter example for SPA scaffolds.
 
 ## Usage
 
