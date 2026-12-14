@@ -1,16 +1,30 @@
 import { Effect, Option } from 'effect'
 
 import { RenderCommit } from './commit.js'
+import { FrameScheduler, browserFrameScheduler } from './frameScheduler.js'
 
-const nextAnimationFrame: Effect.Effect<void> = Effect.callback<void>(
-  resume => {
-    const handle = requestAnimationFrame(() => resume(Effect.void))
-    return Effect.sync(() => cancelAnimationFrame(handle))
-  },
+const nextFrameWith = (
+  frameScheduler: typeof FrameScheduler.Service,
+): Effect.Effect<void> =>
+  Effect.callback<void>(resume => {
+    const cancel = frameScheduler.scheduleFrame(() => resume(Effect.void))
+    return Effect.sync(cancel)
+  })
+
+const resolveFrameScheduler: Effect.Effect<typeof FrameScheduler.Service> =
+  Effect.map(
+    Effect.serviceOption(FrameScheduler),
+    Option.getOrElse(() => browserFrameScheduler),
+  )
+
+const nextAnimationFrame: Effect.Effect<void> = Effect.flatMap(
+  resolveFrameScheduler,
+  nextFrameWith,
 )
 
 const awaitCommitOrFrame = (
   renderCommit: typeof RenderCommit.Service,
+  frameScheduler: typeof FrameScheduler.Service,
 ): Effect.Effect<void> =>
   // NOTE: the pending check and the registration share one synchronous body,
   // so no commit can land between them. Split across two Effects this would
@@ -27,8 +41,8 @@ const awaitCommitOrFrame = (
       return Effect.sync(unsubscribe)
     }
 
-    const handle = requestAnimationFrame(() => resume(Effect.void))
-    return Effect.sync(() => cancelAnimationFrame(handle))
+    const cancel = frameScheduler.scheduleFrame(() => resume(Effect.void))
+    return Effect.sync(cancel)
   })
 
 /**
@@ -61,10 +75,11 @@ const awaitCommitOrFrame = (
  */
 export const afterCommit: Effect.Effect<void> = Effect.gen(function* () {
   const maybeRenderCommit = yield* Effect.serviceOption(RenderCommit)
+  const frameScheduler = yield* resolveFrameScheduler
 
   return yield* Option.match(maybeRenderCommit, {
-    onNone: () => nextAnimationFrame,
-    onSome: awaitCommitOrFrame,
+    onNone: () => nextFrameWith(frameScheduler),
+    onSome: renderCommit => awaitCommitOrFrame(renderCommit, frameScheduler),
   })
 })
 

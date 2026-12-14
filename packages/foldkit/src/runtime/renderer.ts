@@ -19,6 +19,10 @@ import { FOLDKIT_APP_ATTRIBUTE } from '../hydrationMarker.js'
 import { MountRuntime, MountTracker } from '../mount/index.js'
 import type { CommitNotifier } from '../render/commit.js'
 import {
+  FrameScheduler,
+  browserFrameScheduler,
+} from '../render/frameScheduler.js'
+import {
   VNode,
   __patchVNode,
   __recoverVNodeAfterPatchFailure,
@@ -95,6 +99,7 @@ export type Renderer<Model, Message> = Readonly<{
   ) => Effect.Effect<void>
   setLastDirtyMessage: (message: Message) => void
   scheduleRenderFrame: () => void
+  cancelScheduledFrame: () => void
   skipPendingViewTransition: () => void
   devToolsRenderBridge: DevToolsRenderBridge
 }>
@@ -186,12 +191,19 @@ export const makeRenderer = <Model, Message>({
       }
     }
 
+    const maybeFrameScheduler = yield* Effect.serviceOption(FrameScheduler)
+    const frameScheduler = Option.getOrElse(
+      maybeFrameScheduler,
+      () => browserFrameScheduler,
+    )
+
     // NOTE: `isRenderFrameScheduled` clears when the frame callback
     // starts, which on the View Transition path is before the patch runs.
     // `commitNotifier` tracks the patch itself, so `Render.afterCommit`
     // waits for the commit rather than for the frame that scheduled it.
     let isRenderFrameScheduled = false
     let isRunningRenderFrame = false
+    let maybeCancelScheduledFrame = Option.none<() => void>()
     let maybeEarlyRenderFrame: Option.Option<number> = Option.none()
     // NOTE: resume clears the DevTools store's pause flag before its frame
     // patches the live view. This distinguishes that intentional repaint
@@ -199,6 +211,21 @@ export const makeRenderer = <Model, Message>({
     // the historical view.
     let isLiveViewRestorePending = false
     let queueRefusalCount = 0
+
+    const cancelPendingRenderFrame = (): void => {
+      isRenderFrameScheduled = false
+      isLiveViewRestorePending = false
+      if (Option.isSome(maybeCancelScheduledFrame)) {
+        const { value: cancel } = maybeCancelScheduledFrame
+        maybeCancelScheduledFrame = Option.none()
+        cancel()
+      }
+    }
+
+    const cancelScheduledFrame = (): void => {
+      cancelPendingRenderFrame()
+      settlePendingCommit()
+    }
 
     // NOTE: the Model behind the DOM currently on screen, which is what a
     // View Transition animates away from. Seeded with `initModel` because
@@ -309,7 +336,10 @@ export const makeRenderer = <Model, Message>({
         })
       }).pipe(
         Effect.ensuring(
-          Effect.sync(() => clearKeyedLazyCaches(boundaryRegistry)),
+          Effect.sync(() => {
+            cancelScheduledFrame()
+            clearKeyedLazyCaches(boundaryRegistry)
+          }),
         ),
       ),
     )
@@ -335,6 +365,9 @@ export const makeRenderer = <Model, Message>({
         }
 
         status.isCrashed = true
+        // NOTE: cancel any queued render frame or fallback timer so a
+        // crashed runtime does not fire a dead frame behind the crash view.
+        cancelPendingRenderFrame()
         // NOTE: the crash view should appear at once, not animate in from
         // a snapshot of the state that crashed.
         skipPendingViewTransition()
@@ -811,7 +844,15 @@ export const makeRenderer = <Model, Message>({
         queueMicrotask(renderFramePlain)
         return
       }
-      requestAnimationFrame(renderFramePlain)
+      let isFrameCompleted = false
+      const cancel = frameScheduler.scheduleFrame(() => {
+        isFrameCompleted = true
+        maybeCancelScheduledFrame = Option.none()
+        renderFramePlain()
+      })
+      if (!isFrameCompleted) {
+        maybeCancelScheduledFrame = Option.some(cancel)
+      }
     }
 
     const devToolsRenderBridge: DevToolsRenderBridge = {
@@ -894,6 +935,7 @@ export const makeRenderer = <Model, Message>({
       render,
       setLastDirtyMessage,
       scheduleRenderFrame,
+      cancelScheduledFrame,
       skipPendingViewTransition,
       devToolsRenderBridge,
     }
