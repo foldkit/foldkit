@@ -120,6 +120,32 @@ describe('Menu', () => {
       )
     })
 
+    it.each([
+      { key: 'ArrowDown', name: 'Edit' },
+      { key: 'ArrowUp', name: 'Delete' },
+    ])('activates $name on $key after a pointer open', ({ key, name }) => {
+      Scene.scene(
+        { update, view: sceneView() },
+        Scene.given(init({ id: 'test' })),
+        Scene.click(button),
+        Scene.Command.resolve(FocusItems, Message.CompletedFocusItems()),
+        Scene.Mount.resolve(AnchorMenu, Message.CompletedAnchorMenu()),
+        Scene.Mount.resolve(
+          PortalMenuBackdrop,
+          Message.CompletedPortalMenuBackdrop(),
+        ),
+        Scene.keydown(Scene.role('menu'), key),
+        Scene.expect(Scene.role('menuitem', { name })).toHaveAttr(
+          'data-active',
+          '',
+        ),
+        Scene.Command.resolve(
+          ScrollIntoView,
+          Message.CompletedScrollIntoView(),
+        ),
+      )
+    })
+
     it('keeps the items panel out of the Tab order', () => {
       Scene.scene(
         { update, view: sceneView() },
