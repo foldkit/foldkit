@@ -169,7 +169,7 @@
     "test": "vitest run --coverage"
   },
   "dependencies": {
-    "parse5": "^8.0.1"
+    "parse5": "^8.1.1"
   },
   "peerDependencies": {
     "@effect/platform-browser": "~4.1.0",
