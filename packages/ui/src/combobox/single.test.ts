@@ -1616,6 +1616,51 @@ describe('Combobox', () => {
       )
     })
 
+    it.each([
+      { key: 'ArrowUp', activeIndex: 2 },
+      { key: 'ArrowDown', activeIndex: 0 },
+    ])(
+      'activates item $activeIndex on $key when open without an active item',
+      ({ key, activeIndex }) => {
+        const input = Scene.selector('#test-input')
+
+        Scene.scene(
+          {
+            update,
+            view: (model: Model, h: HtmlBuilder<Message>) =>
+              view(
+                model,
+                {
+                  items: ['Apple', 'Banana', 'Cherry'],
+                  itemToConfig: () => ({ content: null }),
+                  itemToValue: item => item,
+                  itemToDisplayText: item => item,
+                  maybeSelectedValue: Option.none(),
+                  restingInputValue: '',
+                },
+                h,
+              ),
+          },
+          Scene.given({
+            ...openModel(),
+            maybeActiveItemIndex: Option.none(),
+          }),
+          acknowledgeAnchor,
+          acknowledgeBackdrop,
+          Scene.expect(input).not.toHaveAttr('aria-activedescendant'),
+          Scene.keydown(input, key),
+          Scene.expect(input).toHaveAttr(
+            'aria-activedescendant',
+            `test-item-${activeIndex}`,
+          ),
+          Scene.Command.resolve(
+            ScrollIntoView,
+            Message.CompletedScrollIntoView(),
+          ),
+        )
+      },
+    )
+
     it('keeps a modal empty combobox dismissible after input opens it', () => {
       const input = Scene.selector('#test-input')
       const backdrop = Scene.selector('[key="test-backdrop"]')

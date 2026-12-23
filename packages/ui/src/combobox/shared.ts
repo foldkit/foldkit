@@ -984,13 +984,22 @@ export const makeView = <Model extends BaseModel>(behavior: ViewBehavior) => {
         isDisabledAtIndex,
       )(items.length - 1, -1)
 
-      const resolveActiveIndex = keyToIndex(
-        'ArrowDown',
-        'ArrowUp',
-        items.length,
-        Option.getOrElse(maybeActiveItemIndex, () => -1),
-        isDisabledAtIndex,
-      )
+      const resolveActiveIndex = (key: string): number =>
+        Option.match(maybeActiveItemIndex, {
+          onNone: () =>
+            Match.value(key).pipe(
+              Match.whenOr('ArrowUp', 'End', () => lastEnabledIndex),
+              Match.orElse(() => firstEnabledIndex),
+            ),
+          onSome: activeIndex =>
+            keyToIndex(
+              'ArrowDown',
+              'ArrowUp',
+              items.length,
+              activeIndex,
+              isDisabledAtIndex,
+            )(key),
+        })
 
       const resolveImmediateSelection = (
         targetIndex: number,
